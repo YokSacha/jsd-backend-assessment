@@ -1,0 +1,48 @@
+### Configuration Variables
+@baseUrl = http://localhost:3002/api
+@contentType = application/json
+@authToken = {{login.response.body.token}}
+
+### 1. Health Check
+# Verify that the server is responding
+GET {{baseUrl}}/health
+Accept: {{contentType}}
+
+### 2. User Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: {{contentType}}
+
+{
+    "email": "student@jsd12.com",
+    "password": "password123"
+}
+
+### 3. Get User Profile
+# Requires the token from the login response
+GET {{baseUrl}}/profile
+Authorization: Bearer {{authToken}}
+Accept: {{contentType}}
+
+### 4. Create a New Resource
+# Example: Adding an item to a project tracking system
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+    "title": "Complete Week 10 Assessment",
+    "description": "Implement the core logic and review code quality",
+    "status": "in-progress",
+    "priority": "high"
+}
+
+### 5. Fetch Filtered Resources
+# Demonstrates the use of query parameters
+GET {{baseUrl}}/tasks?status=in-progress&limit=5
+Accept: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+### 6. Delete Resource
+DELETE {{baseUrl}}/tasks/1
+Authorization: Bearer {{authToken}}
